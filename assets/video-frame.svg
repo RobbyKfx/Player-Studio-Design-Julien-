@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Paused video frame: a presenter sitting in front of bookshelves">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a3530"/>
+      <stop offset="1" stop-color="#231f1c"/>
+    </linearGradient>
+    <linearGradient id="shirt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#31445f"/>
+      <stop offset="1" stop-color="#1c2a3f"/>
+    </linearGradient>
+    <radialGradient id="light" cx="0.5" cy="0.3" r="0.7">
+      <stop offset="0" stop-color="#fff2d8" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#fff2d8" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="far" x="-5%" y="-5%" width="110%" height="110%">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+    <filter id="near" x="-5%" y="-5%" width="110%" height="110%">
+      <feGaussianBlur stdDeviation="2.5"/>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#wall)"/>
+
+  <!-- Bookshelves, out of focus -->
+  <g filter="url(#far)">
+    <rect x="-20" y="-20" width="1640" height="640" fill="#2b2622"/>
+    <g fill="#191613">
+      <rect x="0" y="150" width="1600" height="16"/>
+      <rect x="0" y="330" width="1600" height="16"/>
+      <rect x="0" y="510" width="1600" height="16"/>
+      <rect x="250" y="0" width="18" height="620"/>
+      <rect x="1210" y="0" width="18" height="620"/>
+      <rect x="1500" y="0" width="18" height="620"/>
+    </g>
+    <!-- Row 1 -->
+    <g>
+      <rect x="40" y="40" width="30" height="110" fill="#8a4b3a"/>
+      <rect x="74" y="56" width="24" height="94" fill="#c9b48a"/>
+      <rect x="102" y="34" width="34" height="116" fill="#4d6a5a"/>
+      <rect x="140" y="60" width="22" height="90" fill="#b98b3c"/>
+      <rect x="300" y="44" width="28" height="106" fill="#6e7f96"/>
+      <rect x="332" y="30" width="36" height="120" fill="#a3543f"/>
+      <rect x="372" y="58" width="24" height="92" fill="#d8c9a6"/>
+      <rect x="400" y="48" width="30" height="102" fill="#55604a"/>
+      <rect x="470" y="70" width="90" height="80" rx="8" fill="#b9a988"/>
+      <rect x="1040" y="42" width="30" height="108" fill="#7c5a8a"/>
+      <rect x="1074" y="60" width="26" height="90" fill="#caa25a"/>
+      <rect x="1104" y="36" width="34" height="114" fill="#3f5f78"/>
+      <rect x="1260" y="50" width="28" height="100" fill="#a8463c"/>
+      <rect x="1292" y="38" width="32" height="112" fill="#d6c39a"/>
+      <rect x="1328" y="62" width="24" height="88" fill="#4f7060"/>
+      <rect x="1380" y="46" width="34" height="104" fill="#8f7a52"/>
+      <rect x="1540" y="40" width="30" height="110" fill="#6b8296"/>
+    </g>
+    <!-- Row 2 -->
+    <g>
+      <rect x="30" y="220" width="34" height="110" fill="#c2a56b"/>
+      <rect x="68" y="236" width="26" height="94" fill="#5c7186"/>
+      <rect x="98" y="214" width="30" height="116" fill="#9a4a3e"/>
+      <rect x="160" y="250" width="70" height="80" rx="34" fill="#7b8c6a"/>
+      <rect x="290" y="226" width="30" height="104" fill="#48657a"/>
+      <rect x="324" y="210" width="34" height="120" fill="#d2bd92"/>
+      <rect x="362" y="238" width="24" height="92" fill="#8c5a44"/>
+      <rect x="1050" y="222" width="32" height="108" fill="#b5523f"/>
+      <rect x="1086" y="240" width="24" height="90" fill="#e0d2ae"/>
+      <rect x="1114" y="216" width="34" height="114" fill="#56705f"/>
+      <rect x="1250" y="230" width="28" height="100" fill="#c79a4a"/>
+      <rect x="1282" y="212" width="36" height="118" fill="#4a5f7c"/>
+      <rect x="1322" y="244" width="24" height="86" fill="#a65a48"/>
+      <rect x="1390" y="252" width="80" height="78" rx="10" fill="#9c8f76"/>
+      <rect x="1536" y="224" width="32" height="106" fill="#b08a4e"/>
+    </g>
+    <!-- Row 3 -->
+    <g>
+      <rect x="36" y="402" width="30" height="108" fill="#55708a"/>
+      <rect x="70" y="420" width="26" height="90" fill="#a44f40"/>
+      <rect x="100" y="396" width="34" height="114" fill="#cdb786"/>
+      <rect x="138" y="424" width="24" height="86" fill="#4f6a58"/>
+      <rect x="296" y="408" width="32" height="102" fill="#bf9550"/>
+      <rect x="332" y="394" width="30" height="116" fill="#6a5a86"/>
+      <rect x="1060" y="404" width="30" height="106" fill="#d9caa4"/>
+      <rect x="1094" y="420" width="26" height="90" fill="#44627a"/>
+      <rect x="1124" y="398" width="34" height="112" fill="#9d4c3d"/>
+      <rect x="1256" y="410" width="30" height="100" fill="#587260"/>
+      <rect x="1290" y="394" width="34" height="116" fill="#c8a058"/>
+      <rect x="1540" y="406" width="30" height="104" fill="#93503f"/>
+    </g>
+  </g>
+
+  <rect width="1600" height="900" fill="url(#light)"/>
+
+  <!-- Sofa, slightly out of focus -->
+  <g filter="url(#near)">
+    <path d="M-40 640 Q-40 560 60 560 L420 560 Q520 560 540 640 L600 900 L-40 900 Z" fill="#b7aa93"/>
+    <path d="M-40 700 Q200 660 560 720 L600 900 L-40 900 Z" fill="#a3967f"/>
+    <path d="M1180 700 Q1400 640 1640 690 L1640 900 L1120 900 Z" fill="#8d8271"/>
+  </g>
+
+  <!-- Presenter -->
+  <g>
+    <!-- Torso -->
+    <path d="M470 900 Q480 640 660 590 L740 560 L860 560 L940 590 Q1120 640 1130 900 Z" fill="url(#shirt)"/>
+    <!-- Collar -->
+    <path d="M736 562 L800 660 L864 562 L836 540 L764 540 Z" fill="#26364e"/>
+    <path d="M770 548 L800 640 L830 548 Z" fill="#d9b9a0"/>
+    <!-- Neck -->
+    <rect x="762" y="470" width="76" height="92" rx="28" fill="#d2b099"/>
+    <!-- Head -->
+    <ellipse cx="800" cy="380" rx="108" ry="132" fill="#e0bfa8"/>
+    <!-- Ears -->
+    <ellipse cx="694" cy="392" rx="16" ry="30" fill="#d2ae97"/>
+    <ellipse cx="906" cy="392" rx="16" ry="30" fill="#d2ae97"/>
+    <!-- Hair -->
+    <path d="M690 372 Q676 232 800 232 Q924 232 910 372 Q896 300 852 286 Q800 272 748 286 Q704 300 690 372 Z" fill="#d9d6d0"/>
+    <!-- Brows and eyes -->
+    <g fill="#8b8782">
+      <rect x="734" y="350" width="48" height="8" rx="4"/>
+      <rect x="818" y="350" width="48" height="8" rx="4"/>
+    </g>
+    <g fill="#3b332e">
+      <ellipse cx="758" cy="378" rx="9" ry="7"/>
+      <ellipse cx="842" cy="378" rx="9" ry="7"/>
+    </g>
+    <!-- Nose and smile -->
+    <path d="M800 384 Q790 424 800 432 Q812 432 808 424" fill="none" stroke="#c39f88" stroke-width="5" stroke-linecap="round"/>
+    <path d="M758 456 Q800 484 842 456" fill="none" stroke="#a9705f" stroke-width="7" stroke-linecap="round"/>
+    <!-- Hand in the foreground -->
+    <path d="M1010 900 Q1020 800 1090 770 Q1150 750 1180 800 Q1200 850 1190 900 Z" fill="#d6b49d"/>
+  </g>
+
+  <!-- Vignette -->
+  <rect width="1600" height="900" fill="#000000" opacity="0.18"/>
+</svg>

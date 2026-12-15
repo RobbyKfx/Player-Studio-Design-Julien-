@@ -1,19 +1,25 @@
-/* app.css - layout styles for the starter page.
+/* app.css - styles for the Player Studio prototype.
    DS tokens only (var(--ds-*)); no raw colors, spacing or font sizes.
-   Class names start with "app-" so they never collide with the DS ("ds-"). */
+   Class names start with "app-", "studio-" or "player-" so they never collide with the DS ("ds-"). */
 
 :root {
-  /* 4 x 64px = 256px, built from a token so no raw value is needed */
-  --app-sidebar-width: calc(var(--ds-space-16) * 4);
-  --app-content-max-width: calc(var(--ds-space-16) * 12);
+  --app-sidebar-width: calc(var(--ds-space-16) * 3.75);     /* 240px */
+  --studio-settings-width: calc(var(--ds-space-16) * 7);    /* 448px */
+  --studio-preview-max-width: calc(var(--ds-space-16) * 13);
 }
 
 body {
   margin: 0;
   background: var(--ds-background);
   color: var(--ds-tone-1);
+  font-family: var(--ds-font-family);
   font-size: var(--ds-font-size-4);
   line-height: var(--ds-line-height-20);
+}
+
+/* The hidden attribute must win over DS display rules (alerts, buttons). */
+[hidden] {
+  display: none !important;
 }
 
 /* ===== Page layout: header on top, sidebar left, main right ===== */
@@ -29,10 +35,14 @@ body {
 
 .app-header {
   grid-area: header;
+  position: sticky;
+  top: 0;
+  z-index: var(--ds-z-dropdown);
   display: flex;
   align-items: center;
   gap: var(--ds-space-4);
   padding: var(--ds-space-3) var(--ds-space-6);
+  background: var(--ds-background);
   border-bottom: 1px solid var(--ds-tone-5);
 }
 
@@ -40,6 +50,8 @@ body {
   font-size: var(--ds-font-size-6);
   font-weight: var(--ds-font-weight-bold);
   line-height: var(--ds-line-height-24);
+  padding-right: var(--ds-space-4);
+  border-right: 1px solid var(--ds-tone-5);
 }
 
 .app-header-spacer {
@@ -55,10 +67,7 @@ body {
 .app-main {
   grid-area: main;
   padding: var(--ds-space-8);
-}
-
-.app-content {
-  max-width: var(--app-content-max-width);
+  min-width: 0;
 }
 
 /* ===== Sidebar navigation ===== */
@@ -94,7 +103,6 @@ body {
   color: var(--ds-primary);
 }
 
-/* ===== Main content ===== */
 .app-page-title {
   margin: 0 0 var(--ds-space-6);
   font-size: var(--ds-font-size-6);
@@ -102,33 +110,384 @@ body {
   line-height: var(--ds-line-height-24);
 }
 
-/* The DS has no card component, so this is prototype-only (DS candidate: Card). */
-.app-card {
-  padding: var(--ds-space-6);
+/* ===== Studio: settings on the left, preview on the right ===== */
+.studio {
+  display: grid;
+  grid-template-columns: minmax(0, var(--studio-settings-width)) minmax(0, 1fr);
+  gap: var(--ds-space-8);
+  align-items: start;
+}
+
+.studio-preview {
+  position: sticky;
+  top: calc(var(--ds-space-16) + var(--ds-space-8));
+  max-width: var(--studio-preview-max-width);
+}
+
+/* Narrow windows: the preview moves above the settings. */
+@media (max-width: 1080px) {
+  .studio {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .studio-preview {
+    position: static;
+    order: -1;
+  }
+}
+
+/* ===== Prototype-only: settings row (DS candidate: Card / expandable setting row) ===== */
+.studio-row {
   background: var(--ds-paper);
   border: 1px solid var(--ds-tone-5);
   border-radius: var(--ds-roundness-2);
 }
 
-.app-card-title {
-  margin: 0 0 var(--ds-space-1);
+.studio-row-head {
+  padding: var(--ds-space-4);
+}
+
+/* Switch and its two-line label: align the track with the first line. */
+.studio-row-head .ds-switch {
+  align-items: flex-start;
+  gap: var(--ds-space-3);
+}
+
+/* Without this the track is squeezed by the long description and the thumb sticks out. */
+.studio-row-head .ds-switch-track {
+  flex-shrink: 0;
+}
+
+.studio-row-note {
+  margin: 0 var(--ds-space-4) var(--ds-space-4);
+}
+
+/* The DS alert is one line (nowrap). In this narrow column the text must wrap.
+   DS candidate: multi-line alert. */
+.studio-row-note,
+.studio-subpanel-note {
+  align-items: flex-start;
+  padding: var(--ds-space-2);
+}
+
+.studio-row-note .ds-alert-text,
+.studio-subpanel-note .ds-alert-text {
+  white-space: normal;
+  padding-top: var(--ds-space-0-75);
+}
+
+.studio-row-body {
+  padding: 0 var(--ds-space-4) var(--ds-space-4);
+  border-top: 1px solid var(--ds-tone-5);
+}
+
+.studio-group-title {
+  margin: var(--ds-space-5) 0 var(--ds-space-3);
   font-size: var(--ds-font-size-5);
   font-weight: var(--ds-font-weight-bold);
   line-height: var(--ds-line-height-24);
 }
 
-.app-card-text {
-  margin: 0 0 var(--ds-space-6);
-  color: var(--ds-tone-2);
+/* A second group starts after a divider. */
+.studio-group-title ~ .studio-group-title {
+  margin-top: var(--ds-space-6);
+  padding-top: var(--ds-space-5);
+  border-top: 1px solid var(--ds-tone-5);
 }
 
-.app-actions {
+/* Label with an info icon next to it. */
+.studio-label-row {
   display: flex;
-  gap: var(--ds-space-2);
+  align-items: center;
+  gap: var(--ds-space-1-5);
+  margin-bottom: var(--ds-space-1);
 }
 
-/* Text inside the modal body */
-.app-modal-text {
-  margin: 0;
+.studio-label-row .ds-form-label {
+  margin-bottom: 0;
+}
+
+.studio-optional {
+  font-weight: var(--ds-font-weight-regular);
   color: var(--ds-tone-2);
+}
+
+/* Neutral helper text under a field (the DS only has the red error text). */
+.studio-field-note {
+  margin: var(--ds-space-1) 0 0;
+  font-size: var(--ds-font-size-3);
+  color: var(--ds-tone-2);
+}
+
+.studio-check-row {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-1-5);
+  margin-bottom: var(--ds-space-5);
+}
+
+/* ===== Prototype-only: info icon that opens a DS tooltip (DS candidate: tooltip on keyboard focus) ===== */
+.studio-tip-btn {
+  display: inline-flex;
+  padding: 0;
+  border: none;
+  border-radius: var(--ds-roundness-1);
+  background: none;
+  color: var(--ds-tone-2);
+  cursor: pointer;
+}
+
+.studio-tip-btn:hover,
+.studio-tip-btn:focus-visible {
+  color: var(--ds-primary);
+}
+
+.studio-tip-btn:focus-visible {
+  outline: var(--ds-space-0-5) solid var(--ds-primary);
+  outline-offset: var(--ds-space-0-5);
+}
+
+/* Tooltip to the right of the icon (placement from DS-GUIDE.md, Tooltip section). */
+.studio-tip .ds-tooltip-left {
+  left: calc(100% + var(--ds-space-1));
+  right: auto;
+}
+
+/* The DS shows tooltips on hover only; also show them on keyboard focus. */
+.studio-tip:focus-within .ds-tooltip {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Keep long tips inside the settings column. */
+.studio-tip .ds-tooltip-body {
+  max-width: calc(var(--ds-space-16) * 4);
+  font-weight: var(--ds-font-weight-regular);
+}
+
+/* ===== Prototype-only: radio option with a description (DS candidate: radio description) ===== */
+.studio-radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-3);
+  margin-bottom: var(--ds-space-4);
+}
+
+.studio-radio-desc {
+  /* indent = radio indicator (16px) + gap */
+  margin: var(--ds-space-0-5) 0 0 calc(var(--ds-space-4) + var(--ds-space-2));
+  font-size: var(--ds-font-size-3);
+  color: var(--ds-tone-2);
+}
+
+/* Fields that belong to the selected radio option. */
+.studio-subpanel {
+  padding: var(--ds-space-4) var(--ds-space-4) 0;
+  background: var(--ds-background);
+  border: 1px solid var(--ds-tone-5);
+  border-radius: var(--ds-roundness-2);
+}
+
+.studio-subpanel .ds-composed-input,
+.studio-subpanel .studio-check-row {
+  margin-bottom: var(--ds-space-4);
+}
+
+.studio-subpanel-title {
+  margin: 0 0 var(--ds-space-3);
+  font-size: var(--ds-font-size-4);
+  font-weight: var(--ds-font-weight-bold);
+  line-height: var(--ds-line-height-20);
+}
+
+.studio-subpanel-note {
+  margin-bottom: var(--ds-space-4);
+}
+
+/* ===== Preview column ===== */
+.studio-preview-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-3);
+  min-height: var(--ds-space-8);
+  margin-bottom: var(--ds-space-4);
+}
+
+.studio-preview-caption {
+  margin: var(--ds-space-3) 0 0;
+  font-size: var(--ds-font-size-3);
+  color: var(--ds-tone-2);
+}
+
+/* UIConf JSON editor */
+.studio-json {
+  min-height: 60vh;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: var(--ds-font-size-3);
+  line-height: var(--ds-line-height-20);
+  white-space: pre;
+  tab-size: 2;
+}
+
+/* ===== Prototype-only: player and its free preview overlay (Player v7 UI, not part of the DS) ===== */
+.player {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--ds-b-100);
+  border-radius: var(--ds-roundness-2);
+  container-type: inline-size;
+}
+
+.player-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.player-controls {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.player-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-3);
+  padding: var(--ds-space-6) var(--ds-space-4) var(--ds-space-3);
+  background: linear-gradient(to top, var(--ds-b-70), transparent);
+  color: var(--ds-w-100);
+  font-size: var(--ds-font-size-2);
+}
+
+.player-progress {
+  flex: 1;
+  height: var(--ds-space-1);
+  background: var(--ds-w-30);
+  border-radius: var(--ds-roundness-1);
+  overflow: hidden;
+}
+
+.player-progress-fill {
+  display: block;
+  width: 4%;
+  height: 100%;
+  background: var(--ds-primary);
+}
+
+/* Overlay: covers the player when the free preview ends. */
+.player-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ds-w-100);
+}
+
+/* Default background: the paused frame, blurred, under a dark scrim. */
+.player-overlay-bg {
+  position: absolute;
+  inset: 0;
+  background: var(--ds-b-60);
+  backdrop-filter: blur(var(--ds-space-3));
+  -webkit-backdrop-filter: blur(var(--ds-space-3));
+}
+
+/* Custom end screen image: the image, then a lighter scrim so the text stays readable. */
+.player-overlay-bg.player-overlay-bg-image {
+  background-color: var(--ds-b-100);
+  background-size: cover;
+  background-position: center;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.player-overlay-bg.player-overlay-bg-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--ds-b-50);
+}
+
+.player-overlay-close {
+  position: absolute;
+  top: var(--ds-space-4);
+  right: var(--ds-space-4);
+  z-index: 1;
+}
+
+.player-overlay-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 76%;
+  padding: var(--ds-space-6);
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.player-overlay-title {
+  margin: 0;
+  font-size: var(--ds-font-size-h3);
+  font-weight: var(--ds-font-weight-bold);
+  line-height: var(--ds-line-height-h3);
+  overflow-wrap: anywhere;
+}
+
+.player-overlay-message {
+  margin: var(--ds-space-2) 0 0;
+  font-size: var(--ds-font-size-4);
+  line-height: var(--ds-line-height-20);
+  overflow-wrap: anywhere;
+}
+
+.player-overlay-message a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.player-overlay-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--ds-space-3);
+  width: 100%;
+  margin-top: var(--ds-space-5);
+}
+
+/* Equal-width buttons, like the Player v7 design. */
+.player-overlay-actions .ds-btn {
+  flex: 0 1 calc(var(--ds-space-16) * 2.5);
+  min-width: 0;
+}
+
+.player-overlay-actions .ds-btn span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Small players: tighter text. */
+@container (max-width: 480px) {
+  .player-overlay-title {
+    font-size: var(--ds-font-size-6);
+  }
+  .player-overlay-message {
+    font-size: var(--ds-font-size-3);
+  }
+  .player-overlay-content {
+    max-width: 92%;
+    padding: var(--ds-space-4);
+  }
 }

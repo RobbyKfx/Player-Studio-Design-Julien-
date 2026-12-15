@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Prototype</title>
+  <title>Player Studio</title>
   <link rel="stylesheet" href="ds/styles.css">
   <link rel="stylesheet" href="app.css">
 </head>
@@ -12,64 +12,230 @@
 
     <header class="app-header">
       <span class="app-product" id="product-name"></span>
+
+      <nav class="ds-breadcrumbs" aria-label="Breadcrumbs" data-collapse="none">
+        <ol class="ds-breadcrumbs-ol">
+          <li class="ds-breadcrumbs-li"><a class="ds-breadcrumb-item" href="#">Players</a></li>
+          <li class="ds-breadcrumbs-separator" aria-hidden="true"><ds-icon name="chevron-right" size="16"></ds-icon></li>
+          <li class="ds-breadcrumbs-li"><span class="ds-breadcrumb-item" aria-current="page" id="player-name"></span></li>
+        </ol>
+      </nav>
+
+      <span class="ds-badge ds-badge-sm" id="unsaved-badge" hidden>Unsaved changes</span>
+
       <div class="app-header-spacer"></div>
+
       <button class="ds-btn ds-btn-md ds-btn-secondary ds-btn-borderless ds-btn-icon" data-ds-theme-toggle aria-label="Toggle theme">
         <ds-icon name="contrast"></ds-icon>
       </button>
+      <button class="ds-btn ds-btn-md ds-btn-secondary ds-btn-borderless" id="cancel-btn">Cancel</button>
+      <button class="ds-btn ds-btn-md ds-btn-primary" id="save-btn">Save</button>
     </header>
 
     <aside class="app-sidebar">
       <!-- Items are rendered from data.js by app.js -->
-      <nav class="app-nav" id="app-nav" aria-label="Main"></nav>
+      <nav class="app-nav" id="app-nav" aria-label="Player settings"></nav>
     </aside>
 
-    <main class="app-main">
-      <div class="app-content">
-        <h1 class="app-page-title">Home</h1>
+    <main class="app-main studio">
 
-        <section class="app-card">
-          <h2 class="app-card-title">Project details</h2>
-          <p class="app-card-text">Name your project and choose who can see it.</p>
+      <!-- ===== Settings column ===== -->
+      <section class="studio-settings" aria-labelledby="settings-title">
+        <h1 class="app-page-title" id="settings-title">Monetization &amp; Access</h1>
 
-          <div class="ds-composed-input">
-            <label class="ds-form-label" for="project-name">Project name</label>
-            <input class="ds-input ds-input-md" id="project-name">
-          </div>
+        <div class="studio-row" id="fp-row">
 
-          <div class="ds-composed-input">
-            <label class="ds-form-label" for="visibility">Visibility</label>
-            <div class="ds-select-wrapper" id="visibility-select">
-              <button class="ds-select" id="visibility" aria-haspopup="listbox">
-                <span></span>
-                <ds-icon class="ds-select-chevron" name="chevron-down" size="16"></ds-icon>
-              </button>
-              <!-- Options are rendered from data.js by app.js -->
-              <div class="ds-select-menu" role="listbox"></div>
+          <!-- 1. Main toggle -->
+          <div class="studio-row-head">
+            <div class="ds-switch">
+              <button class="ds-switch-track ds-switch-lg" role="switch" aria-checked="false" id="fp-switch" aria-labelledby="fp-switch-label" aria-describedby="fp-switch-desc"><span class="ds-switch-thumb"></span></button>
+              <div class="ds-switch-content">
+                <span class="ds-switch-label" id="fp-switch-label">Free preview overlay</span>
+                <span class="ds-switch-description" id="fp-switch-desc">Customize the message, background image and buttons viewers see when a free preview ends.</span>
+              </div>
             </div>
           </div>
 
-          <div class="app-actions">
-            <button class="ds-btn ds-btn-md ds-btn-primary" data-ds-open="save-modal">Save changes</button>
+          <!-- Off: the player still shows its default overlay -->
+          <div class="ds-alert ds-alert-info studio-row-note" id="fp-off-note">
+            <span class="ds-alert-icon"><ds-icon name="info"></ds-icon></span>
+            <span class="ds-alert-text">Entries with a free preview rule still show the default message and an OK button.</span>
           </div>
-        </section>
-      </div>
+
+          <!-- 2. Sub-options, visible when the toggle is on -->
+          <div class="studio-row-body" id="fp-options" hidden>
+
+            <!-- A. Content and image -->
+            <h2 class="studio-group-title">Content</h2>
+
+            <div class="ds-composed-input">
+              <div class="studio-label-row">
+                <label class="ds-form-label" for="fp-title">Title</label>
+                <span class="studio-tip" data-tip="Heading shown at the top of the overlay."></span>
+              </div>
+              <input class="ds-input ds-input-md" id="fp-title" autocomplete="off">
+            </div>
+
+            <div class="ds-composed-input">
+              <div class="studio-label-row">
+                <label class="ds-form-label" for="fp-message">Message</label>
+                <span class="studio-tip" data-tip="Text shown under the title. Basic HTML is supported: &lt;a&gt;, &lt;b&gt; and &lt;br&gt;."></span>
+              </div>
+              <textarea class="ds-textarea" id="fp-message"></textarea>
+            </div>
+
+            <div class="ds-composed-input">
+              <div class="studio-label-row">
+                <label class="ds-form-label" for="fp-image">End screen image URL <span class="studio-optional">(optional)</span></label>
+                <span class="studio-tip" data-tip="A background image or promotional banner shown over the player when the preview ends. If empty, the paused video frame is shown, dimmed."></span>
+              </div>
+              <input class="ds-input ds-input-md" id="fp-image" type="url" inputmode="url" autocomplete="off" placeholder="https://example.com/images/paywall-banner.jpg" aria-describedby="fp-image-error fp-image-note">
+              <p class="ds-form-helper-text-error" id="fp-image-error" hidden></p>
+              <p class="studio-field-note" id="fp-image-note" hidden></p>
+            </div>
+
+            <div class="studio-check-row">
+              <label class="ds-checkbox">
+                <input type="checkbox" class="ds-checkbox-input" id="fp-allow-close">
+                <span class="ds-checkbox-indicator"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6l2.5 2.5 4.5-5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span class="ds-checkbox-label">Show a close (X) button</span>
+              </label>
+              <span class="studio-tip" data-tip="Lets viewers close the overlay and see the paused video frame behind it."></span>
+            </div>
+
+            <!-- B. Buttons -->
+            <h2 class="studio-group-title">Buttons</h2>
+
+            <div class="studio-radio-group" role="radiogroup" aria-label="Button type">
+              <div class="studio-radio-option">
+                <label class="ds-radio">
+                  <input type="radio" name="fp-mode" class="ds-radio-input" value="dismiss" id="fp-mode-dismiss" aria-describedby="fp-mode-dismiss-desc" checked>
+                  <span class="ds-radio-indicator"></span>
+                  <span class="ds-radio-label">Dismiss button</span>
+                </label>
+                <p class="studio-radio-desc" id="fp-mode-dismiss-desc">One button that closes the overlay. The video stays paused.</p>
+              </div>
+              <div class="studio-radio-option">
+                <label class="ds-radio">
+                  <input type="radio" name="fp-mode" class="ds-radio-input" value="cta" id="fp-mode-cta" aria-describedby="fp-mode-cta-desc">
+                  <span class="ds-radio-indicator"></span>
+                  <span class="ds-radio-label">Action buttons</span>
+                </label>
+                <p class="studio-radio-desc" id="fp-mode-cta-desc">Link buttons, for example to purchase or log in. They replace the dismiss button and open in a new tab.</p>
+              </div>
+            </div>
+
+            <!-- Option 1: standard dismiss button -->
+            <div class="studio-subpanel" id="fp-dismiss-panel">
+              <div class="ds-composed-input">
+                <label class="ds-form-label" for="fp-dismiss-label">Button label</label>
+                <input class="ds-input ds-input-md" id="fp-dismiss-label" autocomplete="off">
+              </div>
+            </div>
+
+            <!-- Option 2: call-to-action buttons -->
+            <div class="studio-subpanel" id="fp-cta-panel" hidden>
+
+              <div class="ds-alert ds-alert-info studio-subpanel-note" id="fp-lock-note" hidden>
+                <span class="ds-alert-icon"><ds-icon name="info"></ds-icon></span>
+                <span class="ds-alert-text">Viewers can't close this overlay. To let them, turn on the close button.</span>
+              </div>
+
+              <h3 class="studio-subpanel-title">Primary button</h3>
+              <div class="ds-composed-input">
+                <label class="ds-form-label" for="fp-primary-label">Label</label>
+                <input class="ds-input ds-input-md" id="fp-primary-label" autocomplete="off">
+              </div>
+              <div class="ds-composed-input">
+                <div class="studio-label-row">
+                  <label class="ds-form-label" for="fp-primary-url">Target URL</label>
+                  <span class="studio-tip" data-tip="The link that opens when viewers click the primary button."></span>
+                </div>
+                <input class="ds-input ds-input-md" id="fp-primary-url" type="url" inputmode="url" autocomplete="off" placeholder="https://mysite.com/upgrade" aria-describedby="fp-primary-url-error">
+                <p class="ds-form-helper-text-error" id="fp-primary-url-error" hidden></p>
+              </div>
+
+              <div class="studio-check-row">
+                <label class="ds-checkbox">
+                  <input type="checkbox" class="ds-checkbox-input" id="fp-secondary-enabled">
+                  <span class="ds-checkbox-indicator"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6l2.5 2.5 4.5-5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                  <span class="ds-checkbox-label">Add a secondary button</span>
+                </label>
+              </div>
+
+              <div id="fp-secondary-fields" hidden>
+                <h3 class="studio-subpanel-title">Secondary button</h3>
+                <div class="ds-composed-input">
+                  <label class="ds-form-label" for="fp-secondary-label">Label</label>
+                  <input class="ds-input ds-input-md" id="fp-secondary-label" autocomplete="off" placeholder="Log in" aria-describedby="fp-secondary-label-error">
+                  <p class="ds-form-helper-text-error" id="fp-secondary-label-error" hidden></p>
+                </div>
+                <div class="ds-composed-input">
+                  <div class="studio-label-row">
+                    <label class="ds-form-label" for="fp-secondary-url">Target URL</label>
+                    <span class="studio-tip" data-tip="The link that opens when viewers click the secondary button."></span>
+                  </div>
+                  <input class="ds-input ds-input-md" id="fp-secondary-url" type="url" inputmode="url" autocomplete="off" placeholder="https://mysite.com/login" aria-describedby="fp-secondary-url-error">
+                  <p class="ds-form-helper-text-error" id="fp-secondary-url-error" hidden></p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Preview column ===== -->
+      <section class="studio-preview" aria-label="Preview and advanced settings">
+        <div class="studio-preview-bar">
+          <div class="ds-segmented-container" role="radiogroup" aria-label="View" id="view-switch">
+            <button class="ds-segmented-button" role="radio" aria-checked="true" data-value="preview"><span>Preview</span></button>
+            <button class="ds-segmented-button" role="radio" aria-checked="false" data-value="advanced"><span>Advanced settings</span></button>
+          </div>
+          <div class="app-header-spacer"></div>
+          <button class="ds-btn ds-btn-md ds-btn-secondary" id="show-overlay-btn" hidden><ds-icon name="refresh" size="24"></ds-icon> Show overlay again</button>
+        </div>
+
+        <!-- Preview: the player at the moment the free preview ends -->
+        <div id="preview-panel">
+          <div class="player" id="player">
+            <img class="player-frame" src="assets/video-frame.svg" alt="Paused video frame">
+
+            <div class="player-controls">
+              <button class="ds-btn-circular ds-btn-circular-md player-play" aria-label="Play"><ds-icon name="play"></ds-icon></button>
+              <div class="player-bar">
+                <span class="player-time">0:30 / 12:48</span>
+                <span class="player-progress"><span class="player-progress-fill"></span></span>
+              </div>
+            </div>
+
+            <!-- The overlay is always dark, whatever the Studio theme -->
+            <div class="player-overlay" id="player-overlay" data-theme="dark" role="group" aria-label="Free preview overlay">
+              <div class="player-overlay-bg" id="player-overlay-bg"></div>
+              <button class="ds-btn ds-btn-md ds-btn-secondary ds-btn-borderless ds-btn-icon player-overlay-close" id="player-overlay-close" aria-label="Close" hidden><ds-icon name="clear"></ds-icon></button>
+              <div class="player-overlay-content">
+                <h2 class="player-overlay-title" id="player-overlay-title"></h2>
+                <p class="player-overlay-message" id="player-overlay-message"></p>
+                <div class="player-overlay-actions" id="player-overlay-actions"></div>
+              </div>
+            </div>
+          </div>
+          <p class="studio-preview-caption" id="preview-caption"></p>
+        </div>
+
+        <!-- Advanced settings: the UIConf JSON, in sync with the form -->
+        <div id="advanced-panel" hidden>
+          <div class="ds-composed-input">
+            <label class="ds-form-label" for="uiconf-json">UIConf JSON</label>
+            <p class="ds-form-additional-info">Stays in sync with the form. Free preview settings are saved under plugins.freePreview.</p>
+            <textarea class="ds-textarea studio-json" id="uiconf-json" spellcheck="false" aria-describedby="uiconf-json-error"></textarea>
+            <p class="ds-form-helper-text-error" id="uiconf-json-error" hidden></p>
+          </div>
+        </div>
+      </section>
+
     </main>
 
-  </div>
-
-  <!-- Modal: ds.js opens it from data-ds-open and closes it only from data-ds-close inside the dialog (static modal) -->
-  <div class="ds-modal ds-modal-md" id="save-modal" hidden>
-    <div class="ds-modal-backdrop"></div>
-    <div class="ds-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="save-modal-title">
-      <div class="ds-modal-header"><h2 class="ds-modal-title" id="save-modal-title">Save changes</h2></div>
-      <div class="ds-modal-body">
-        <p class="app-modal-text" id="save-summary"></p>
-      </div>
-      <div class="ds-modal-footer">
-        <button class="ds-btn ds-btn-md ds-btn-secondary ds-btn-borderless" data-ds-close>Cancel</button>
-        <button class="ds-btn ds-btn-md ds-btn-primary" data-ds-close data-action="confirm-save">Save</button>
-      </div>
-    </div>
   </div>
 
   <script src="ds/ds-icons.js"></script>
@@ -77,6 +243,6 @@
   <script src="data.js"></script>
   <script src="app.js"></script>
   <!-- Reviewer comments (press C), saved to the shared Google Sheet. Set data-project to this prototype's repo name. -->
-  <script src="comments.js" data-project="prototype-template" data-endpoint="https://script.google.com/macros/s/AKfycbyXX35v4ge2cgagItt0W_ecKSt08J_DyTQ9qR_MZCkiCiLQSXnNM7LnQUSHapIM0LY/exec"></script>
+  <script src="comments.js" data-project="Player-Studio-Design-Julien-" data-endpoint="https://script.google.com/macros/s/AKfycbyXX35v4ge2cgagItt0W_ecKSt08J_DyTQ9qR_MZCkiCiLQSXnNM7LnQUSHapIM0LY/exec"></script>
 </body>
 </html>

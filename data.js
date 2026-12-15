@@ -1,28 +1,48 @@
 /* data.js - fake data for the prototype, as plain JS objects.
-   Loaded before app.js, which reads it from window.APP_DATA.
-   Replace with your own data; keep it plain objects and arrays. */
+   Loaded before app.js, which reads it from window.APP_DATA. */
 
 window.APP_DATA = {
   product: {
-    name: 'My Product'
+    name: 'Player Studio'
   },
 
-  // Sidebar items. `icon` must be a 24px icon name from ds/DS-GUIDE.md.
-  // For a multi-page prototype, point `href` at the other HTML files.
+  // The player being edited.
+  player: {
+    name: 'Main site player',
+    id: '54321987'
+  },
+
+  // Studio settings categories. `icon` must be a 24px icon name from ds/DS-GUIDE.md.
   nav: [
-    { label: 'Home',      icon: 'home',      href: 'index.html', current: true },
-    { label: 'Videos',    icon: 'video',     href: '#' },
-    { label: 'Library',   icon: 'folder',    href: '#' },
-    { label: 'Analytics', icon: 'analytics', href: '#' },
-    { label: 'Settings',  icon: 'settings',  href: '#' }
+    { label: 'Playback',              icon: 'play',         href: '#' },
+    { label: 'Look and feel',         icon: 'brush',        href: '#' },
+    { label: 'Captions and audio',    icon: 'captions',     href: '#' },
+    { label: 'Monetization & Access', icon: 'lock',         href: 'index.html', current: true },
+    { label: 'Analytics',             icon: 'analytics',    href: '#' },
+    { label: 'Plugins',               icon: 'integrations', href: '#' }
   ],
 
-  project: {
-    name: 'Product launch video',
-    visibilityOptions: [
-      { value: 'private', label: 'Private' },
-      { value: 'team',    label: 'My team' },
-      { value: 'public',  label: 'Public', selected: true }
-    ]
+  // What the player shows when a field is left empty (also the input placeholders).
+  freePreviewDefaults: {
+    title: 'Free preview completed',
+    message: 'Access to the rest of the content is restricted.',
+    dismissLabel: 'OK',
+    primaryLabel: 'Purchase now'
+  },
+
+  // The player's saved UIConf, before any free preview customization.
+  // The form writes its settings to plugins.freePreview.
+  uiconf: {
+    provider: {
+      partnerId: 1234567,
+      uiConfId: 54321987
+    },
+    playback: {
+      autoplay: false,
+      muted: false
+    },
+    plugins: {
+      kava: {}
+    }
   }
 };
